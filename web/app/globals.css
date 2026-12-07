@@ -82,12 +82,11 @@
 }
 
 :root {
-  /* Brand hue is the violet-indigo already present in the landing beams, so the
-     marketing surface and the product agree instead of using unrelated colours. */
-  --brand-h: 285;
+  /* Neutral palette: greys carry the UI; colour is reserved for meaning
+     (context kinds, states, destructive). */
 
-  --background: oklch(0.985 0.004 var(--brand-h));
-  --foreground: oklch(0.17 0.015 var(--brand-h));
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.17 0 0);
   /* Card is lighter than the page so surfaces read without relying on a 1px
      border. Previously both were oklch(1 0 0) — identical, zero contrast. */
   --card: oklch(1 0 0);
@@ -95,21 +94,21 @@
   --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
 
-  --primary: oklch(0.52 0.21 var(--brand-h));
-  --primary-foreground: oklch(0.99 0.005 var(--brand-h));
-  --secondary: oklch(0.96 0.008 var(--brand-h));
-  --secondary-foreground: oklch(0.28 0.05 var(--brand-h));
-  --muted: oklch(0.965 0.006 var(--brand-h));
-  --muted-foreground: oklch(0.53 0.02 var(--brand-h));
-  --accent: oklch(0.95 0.02 var(--brand-h));
-  --accent-foreground: oklch(0.3 0.08 var(--brand-h));
+  --primary: oklch(0.2 0 0);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: oklch(0.28 0 0);
+  --muted: oklch(0.965 0 0);
+  --muted-foreground: oklch(0.53 0 0);
+  --accent: oklch(0.95 0 0);
+  --accent-foreground: oklch(0.3 0 0);
 
   --destructive: oklch(0.58 0.22 25);
   --success: oklch(0.62 0.15 155);
 
-  --border: oklch(0.9 0.008 var(--brand-h));
-  --input: oklch(0.9 0.008 var(--brand-h));
-  --ring: oklch(0.62 0.16 var(--brand-h));
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.9 0 0);
+  --ring: oklch(0.55 0 0);
 
   --radius: 0.625rem;
 
@@ -119,10 +118,10 @@
   --glass-blur: 14px;
   --elevated: oklch(1 0 0);
 
-  --elevation-1: 0 1px 2px oklch(0.17 0.015 var(--brand-h) / 0.05),
-    0 1px 3px oklch(0.17 0.015 var(--brand-h) / 0.04);
-  --elevation-2: 0 4px 12px oklch(0.17 0.015 var(--brand-h) / 0.07),
-    0 2px 4px oklch(0.17 0.015 var(--brand-h) / 0.04);
+  --elevation-1: 0 1px 2px oklch(0.17 0 0 / 0.05),
+    0 1px 3px oklch(0.17 0 0 / 0.04);
+  --elevation-2: 0 4px 12px oklch(0.17 0 0 / 0.07),
+    0 2px 4px oklch(0.17 0 0 / 0.04);
 
   /* Context Bank taxonomy */
   --kind-decision: oklch(0.55 0.2 292);
@@ -130,40 +129,40 @@
   --kind-architecture: oklch(0.58 0.12 195);
   --kind-change: oklch(0.58 0.16 245);
   --kind-known-issue: oklch(0.58 0.2 25);
-  --kind-open-question: oklch(0.55 0.02 var(--brand-h));
+  --kind-open-question: oklch(0.55 0 0);
 
   --state-active: oklch(0.6 0.15 155);
   --state-pending: oklch(0.65 0.15 75);
   --state-rejected: oklch(0.58 0.2 25);
-  --state-neutral: oklch(0.55 0.02 var(--brand-h));
+  --state-neutral: oklch(0.55 0 0);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: oklch(0.16 0.014 var(--brand-h));
-    --foreground: oklch(0.96 0.006 var(--brand-h));
-    --card: oklch(0.205 0.016 var(--brand-h));
-    --popover: oklch(0.22 0.016 var(--brand-h));
+    --background: oklch(0.16 0 0);
+    --foreground: oklch(0.96 0 0);
+    --card: oklch(0.205 0 0);
+    --popover: oklch(0.22 0 0);
 
-    --primary: oklch(0.68 0.18 var(--brand-h));
-    --primary-foreground: oklch(0.16 0.02 var(--brand-h));
-    --secondary: oklch(0.27 0.02 var(--brand-h));
-    --secondary-foreground: oklch(0.94 0.01 var(--brand-h));
-    --muted: oklch(0.26 0.016 var(--brand-h));
-    --muted-foreground: oklch(0.71 0.02 var(--brand-h));
-    --accent: oklch(0.3 0.04 var(--brand-h));
-    --accent-foreground: oklch(0.95 0.01 var(--brand-h));
+    --primary: oklch(0.93 0 0);
+    --primary-foreground: oklch(0.16 0 0);
+    --secondary: oklch(0.27 0 0);
+    --secondary-foreground: oklch(0.94 0 0);
+    --muted: oklch(0.26 0 0);
+    --muted-foreground: oklch(0.71 0 0);
+    --accent: oklch(0.3 0 0);
+    --accent-foreground: oklch(0.95 0 0);
 
     --destructive: oklch(0.7 0.19 25);
     --success: oklch(0.72 0.16 155);
 
     --border: oklch(1 0 0 / 12%);
     --input: oklch(1 0 0 / 16%);
-    --ring: oklch(0.65 0.16 var(--brand-h));
+    --ring: oklch(0.6 0 0);
 
     --glass-bg: color-mix(in oklab, var(--card) 62%, transparent);
     --glass-border: color-mix(in oklab, oklch(1 0 0) 12%, transparent);
-    --elevated: oklch(0.24 0.018 var(--brand-h));
+    --elevated: oklch(0.24 0 0);
 
     --elevation-1: 0 1px 2px oklch(0 0 0 / 0.4);
     --elevation-2: 0 6px 20px oklch(0 0 0 / 0.5), 0 2px 6px oklch(0 0 0 / 0.35);
@@ -174,12 +173,12 @@
     --kind-architecture: oklch(0.74 0.11 195);
     --kind-change: oklch(0.72 0.14 245);
     --kind-known-issue: oklch(0.72 0.17 25);
-    --kind-open-question: oklch(0.72 0.02 var(--brand-h));
+    --kind-open-question: oklch(0.72 0 0);
 
     --state-active: oklch(0.75 0.15 155);
     --state-pending: oklch(0.8 0.14 75);
     --state-rejected: oklch(0.72 0.17 25);
-    --state-neutral: oklch(0.72 0.02 var(--brand-h));
+    --state-neutral: oklch(0.72 0 0);
   }
 }
 

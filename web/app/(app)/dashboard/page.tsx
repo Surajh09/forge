@@ -1,18 +1,14 @@
 import Link from "next/link";
-import { Activity, Building2, Layers, ShieldCheck } from "lucide-react";
 
 import { RoleBadge, StatusBadge } from "@/components/badges";
-import { SurfaceFrame } from "@/components/ui/surface";
+import { Surface, SurfaceFrame } from "@/components/ui/surface";
 import { EmptyState, PageHeader, SectionHeader } from "@/components/page-header";
 import { SessionTable } from "@/components/session-table";
 import { Badge } from "@/components/ui/badge";
-import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import { Button } from "@/components/ui/button";
+import { StatRow, StatTile } from "@/components/ui/stat-tile";
 import { get } from "@/lib/api";
 import type { Feature, Me, Session } from "@/lib/types";
-
-// BentoGridItem now uses Forge tokens directly, so no per-call-site patching.
-const bentoClass = "";
 
 export default async function DashboardPage() {
   const [me, features, sessions] = await Promise.all([
@@ -32,38 +28,33 @@ export default async function DashboardPage() {
         description={`${me.organization.name} · signed in through Clerk as ${me.principal.clerk_role || me.principal.role}.`}
       />
 
-      <BentoGrid className="mx-0 max-w-none md:auto-rows-[12rem]">
-        <BentoGridItem
-          className={bentoClass}
-          icon={<Building2 className="text-muted-foreground size-4" />}
-          title="Your identity"
-          description={
-            <div className="grid gap-1.5">
-              <div className="flex items-center gap-2">
-                <RoleBadge role={me.principal.role} />
-                <span className="text-muted-foreground font-mono text-[11px]">{me.principal.user_id}</span>
-              </div>
-              <div className="flex flex-wrap gap-1">
-                {me.teams.length === 0 && <span className="text-muted-foreground">Not on any team yet.</span>}
-                {me.teams.map((t) => (
-                  <Badge key={t.id} variant="secondary">
-                    {t.name}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          }
+      <StatRow>
+        <StatTile value={features.length} label="Features you can access" href="/features" />
+        <StatTile value={sessions.length} label="Your sessions" href="/sessions" />
+        <StatTile
+          value={active.length}
+          label="Active now"
+          hint={`${withContext.length} of your sessions wrote context to the bank`}
         />
-        <BentoGridItem
-          className={bentoClass}
-          icon={<Layers className="text-muted-foreground size-4" />}
-          title={
-            <span className="flex items-baseline gap-2">
-              <span className="text-3xl font-semibold">{features.length}</span> features you can access
-            </span>
-          }
-          description={
-            <div className="flex flex-wrap gap-1">
+      </StatRow>
+
+      <div className="mt-3 grid gap-3 lg:grid-cols-3">
+        <Surface>
+          <h2 className="text-sm font-medium">Your identity</h2>
+          <div className="mt-3 flex items-center gap-2">
+            <RoleBadge role={me.principal.role} />
+            <span className="text-muted-foreground truncate font-mono text-[11px]">{me.principal.user_id}</span>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-1">
+            {me.teams.length === 0 && <span className="text-muted-foreground text-sm">Not on any team yet.</span>}
+            {me.teams.map((t) => (
+              <Badge key={t.id} variant="secondary">
+                {t.name}
+              </Badge>
+            ))}
+          </div>
+          {features.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-1">
               {features.slice(0, 6).map((f) => (
                 <Link key={f.id} href={`/features/${f.id}`}>
                   <Badge variant="outline" className="font-mono hover:bg-muted">
@@ -71,46 +62,37 @@ export default async function DashboardPage() {
                   </Badge>
                 </Link>
               ))}
-              {features.length > 6 && <span className="text-muted-foreground">+{features.length - 6} more</span>}
+              {features.length > 6 && (
+                <span className="text-muted-foreground text-xs">+{features.length - 6} more</span>
+              )}
             </div>
-          }
-        />
-        <BentoGridItem
-          className={bentoClass}
-          icon={<Activity className="text-muted-foreground size-4" />}
-          title={
-            <span className="flex items-baseline gap-2">
-              <span className="text-3xl font-semibold">{sessions.length}</span> sessions of yours
-            </span>
-          }
-          description={
-            <span>
-              {active.length} active · {withContext.length} wrote context to the bank
-            </span>
-          }
-        />
-        <BentoGridItem
-          className={`${bentoClass} md:col-span-3 md:auto-rows-auto md:row-span-1`}
-          icon={<ShieldCheck className="text-muted-foreground size-4" />}
-          title="How access works here"
-          description={
-            <div className="grid gap-1 sm:grid-cols-3">
-              <span>
-                <span className="text-foreground font-medium">Feature access</span> — you are assigned to it, or a team you
-                belong to owns it. Admins see all.
-              </span>
-              <span>
-                <span className="text-foreground font-medium">Session visibility</span> — your own, plus sessions by people on
-                a feature-owning team you share.
-              </span>
-              <span>
-                <span className="text-foreground font-medium">Context</span> — follows feature access. Every entry is versioned
-                with provenance to its session.
-              </span>
+          )}
+        </Surface>
+
+        <Surface className="lg:col-span-2">
+          <h2 className="text-sm font-medium">How access works here</h2>
+          <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
+            <div>
+              <dt className="font-medium">Feature access</dt>
+              <dd className="text-muted-foreground mt-0.5">
+                You are assigned to it, or a team you belong to owns it. Admins see all.
+              </dd>
             </div>
-          }
-        />
-      </BentoGrid>
+            <div>
+              <dt className="font-medium">Session visibility</dt>
+              <dd className="text-muted-foreground mt-0.5">
+                Your own, plus sessions by people on a feature-owning team you share.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-medium">Context</dt>
+              <dd className="text-muted-foreground mt-0.5">
+                Follows feature access. Every entry is versioned with provenance to its session.
+              </dd>
+            </div>
+          </dl>
+        </Surface>
+      </div>
 
       <section className="mt-10">
         <SectionHeader

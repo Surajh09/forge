@@ -115,6 +115,6 @@ links so the access rules are visible (see README table). Keep that shape if you
 - shadcn/ui is the **base-nova** style on Base UI: triggers/buttons take `render={<Link … />}` instead of `asChild`.
   A `Button` that renders a non-`<button>` (i.e. any `render={<Link …>}`) must also set `nativeButton={false}`, or
   Base UI logs an accessibility warning on every render.
-  Aceternity components are in `components/ui/` (`bento-grid`, `animated-tooltip`); the feature
+  Aceternity components are in `components/ui/` (`animated-tooltip`); the feature
   grid is a local adaptation of `card-hover-effect`. Native `<select>` is used inside forms on purpose.
 - Admin gating in the UI is `has({ role: "org:admin" })` from `auth()`; the API re-checks everything.
