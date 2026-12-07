@@ -18,11 +18,10 @@ type SurfaceTone = "default" | "glass" | "knowledge" | "muted";
 const TONE: Record<SurfaceTone, string> = {
   // Plain container: history, tables, neutral groupings.
   default: "bg-card border-border shadow-[var(--elevation-1)]",
-  // Translucent, for anything layered over the gradient field.
+  // Translucent, for content layered over other content.
   glass: "glass-surface shadow-[var(--elevation-2)]",
-  // Durable knowledge: gradient edge and a brand-tinted border.
-  knowledge:
-    "bg-card border-primary/15 shadow-[var(--elevation-1)] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-[var(--gradient-edge)] before:opacity-60",
+  // Durable knowledge: a brand-tinted border.
+  knowledge: "bg-card border-primary/15 shadow-[var(--elevation-1)]",
   muted: "bg-muted/40 border-border/70",
 };
 
@@ -53,7 +52,7 @@ export function Surface({
         TONE[tone],
         PAD[padding],
         interactive &&
-          "hover:border-primary/30 hover:shadow-[var(--elevation-2)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5",
+          "hover:border-primary/30 transition-colors duration-150",
         className,
       )}
       {...props}

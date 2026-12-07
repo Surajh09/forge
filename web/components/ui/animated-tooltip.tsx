@@ -76,7 +76,6 @@ export const AnimatedTooltip = ({
                 }}
                 className="bg-popover text-popover-foreground border-border absolute -top-14 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center justify-center rounded-lg border px-3 py-1.5 text-xs shadow-[var(--elevation-2)]"
               >
-                <div className="absolute inset-x-8 -bottom-px z-30 h-px bg-[image:var(--gradient-accent)]" />
                 <div className="relative z-30 text-sm font-medium">{item.name}</div>
                 <div className="text-muted-foreground text-xs">{item.designation}</div>
               </motion.div>

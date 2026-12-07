@@ -1,10 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/**
- * Every app page uses this, so the gradient field is applied here once rather
- * than per page. The gradient sits behind the header and fades out, giving the
- * app shell depth without each screen opting in.
- */
 export function PageHeader({
   title,
   description,
@@ -17,11 +12,7 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="relative mb-8">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -inset-x-8 -top-24 -bottom-8 -z-10 bg-[image:var(--gradient-hero)]"
-      />
+    <div className="mb-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           {eyebrow && (
@@ -71,12 +62,8 @@ export function EmptyState({
   icon?: React.ReactNode;
 }) {
   return (
-    <div className="border-border/70 bg-muted/25 relative overflow-hidden rounded-xl border border-dashed px-6 py-12 text-center">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[image:var(--gradient-hero)] opacity-50"
-      />
-      <div className="relative">
+    <div className="border-border/70 bg-muted/25 rounded-xl border border-dashed px-6 py-12 text-center">
+      <div>
         {icon && (
           <div className="bg-card text-muted-foreground border-border mx-auto mb-4 flex size-11 items-center justify-center rounded-full border shadow-[var(--elevation-1)]">
             {icon}

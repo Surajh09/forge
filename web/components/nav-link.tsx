@@ -21,7 +21,7 @@ export function NavLink({ href, label }: { href: string; label: string }) {
     >
       {label}
       {active && (
-        <span className="bg-[image:var(--gradient-accent)] absolute inset-x-2.5 -bottom-[11px] h-0.5 rounded-full" />
+        <span className="bg-primary absolute inset-x-2.5 -bottom-[11px] h-0.5 rounded-full" />
       )}
     </Link>
   );

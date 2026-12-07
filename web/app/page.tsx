@@ -3,7 +3,6 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { ArrowRight, Database, ShieldCheck, Users } from "lucide-react";
 
-import { BackgroundBeams } from "@/components/ui/background-beams";
 import { Button } from "@/components/ui/button";
 import { Surface } from "@/components/ui/surface";
 
@@ -31,24 +30,11 @@ export default async function LandingPage() {
 
   return (
     <main className="flex flex-1 flex-col">
-      {/* One continuous surface: the hero gradient fades into the page rather
-          than meeting it at a hard black-to-white seam. */}
-      <section className="relative flex min-h-[72vh] flex-col items-center justify-center overflow-hidden px-6 py-24">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-[image:var(--gradient-hero)]"
-        />
-        <div
-          aria-hidden
-          className="from-background pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t to-transparent"
-        />
-        <BackgroundBeams className="pointer-events-none -z-10 opacity-40" />
-
-        <div className="relative z-10 mx-auto max-w-3xl text-center">
+      <section className="flex flex-col items-center px-6 pt-28 pb-20">
+        <div className="mx-auto max-w-3xl text-center">
           <p className="text-muted-foreground mb-4 font-mono text-caption uppercase">Forge</p>
           <h1 className="text-display font-semibold text-balance">
-            Shared engineering context for{" "}
-            <span className="gradient-text">developers and coding agents</span>
+            Shared engineering context for developers and coding agents
           </h1>
           <p className="text-muted-foreground mx-auto mt-6 max-w-xl text-base text-pretty sm:text-lg">
             Stop duplicating work. Forge keeps every feature&apos;s decisions, constraints and open questions in one

@@ -29,12 +29,7 @@ export function StatTile({
     >
       <div className="relative flex items-start justify-between gap-3">
         <div>
-          <div
-            className={cn(
-              "text-3xl font-semibold tabular-nums tracking-tight",
-              accent && "gradient-text",
-            )}
-          >
+          <div className="text-3xl font-semibold tabular-nums tracking-tight">
             {value}
           </div>
           <div className="text-muted-foreground mt-1 text-sm">{label}</div>
