@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Check, ShieldQuestion, X } from "lucide-react";
 
 import { KindBadge } from "@/components/badges";
-import { ConfidenceBar } from "@/components/context-entry-list";
+import { ConfidenceBar, PayloadValue } from "@/components/context-entry-list";
 import { ConfirmButton } from "@/components/forms/confirm-button";
 import { EmptyState, PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -79,7 +79,9 @@ export default async function ReviewPage() {
                     .map(([k, v]) => (
                       <div key={k} className="contents">
                         <dt className="text-muted-foreground capitalize">{k.replace(/_/g, " ")}</dt>
-                        <dd>{Array.isArray(v) ? v.map(String).join(", ") : String(v)}</dd>
+                        <dd>
+                          <PayloadValue value={v} />
+                        </dd>
                       </div>
                     ))}
                 </dl>

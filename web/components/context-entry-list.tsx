@@ -72,6 +72,18 @@ export function ConfidenceBar({ value }: { value: number | null }) {
   );
 }
 
+/** One payload value. List items are whole sentences, so each gets its own line. */
+export function PayloadValue({ value }: { value: unknown }) {
+  if (!Array.isArray(value)) return <>{String(value)}</>;
+  return (
+    <ul className="space-y-0.5">
+      {value.map((item, i) => (
+        <li key={i}>{String(item)}</li>
+      ))}
+    </ul>
+  );
+}
+
 /** Renders one entry's payload without assuming a fixed shape. */
 function PayloadView({ payload }: { payload: Record<string, unknown> }) {
   const entries = Object.entries(payload).filter(([, v]) => {
@@ -86,7 +98,9 @@ function PayloadView({ payload }: { payload: Record<string, unknown> }) {
       {entries.map(([k, v]) => (
         <div key={k} className="contents">
           <dt className="text-muted-foreground capitalize">{k.replace(/_/g, " ")}</dt>
-          <dd>{Array.isArray(v) ? v.map(String).join(", ") : String(v)}</dd>
+          <dd>
+            <PayloadValue value={v} />
+          </dd>
         </div>
       ))}
     </dl>

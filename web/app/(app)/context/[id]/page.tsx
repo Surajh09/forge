@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check, History, X } from "lucide-react";
 
 import { AgentBadge, ContextStatusBadge, KindBadge, StatusBadge } from "@/components/badges";
-import { ConfidenceBar } from "@/components/context-entry-list";
+import { PayloadValue, ConfidenceBar } from "@/components/context-entry-list";
 import { ConfirmButton } from "@/components/forms/confirm-button";
 import { SupersedeContextDialog } from "@/components/forms/supersede-context-dialog";
 import { PageHeader } from "@/components/page-header";
@@ -105,7 +105,9 @@ export default async function ContextEntryPage({ params }: PageProps<"/context/[
                   {payload.map(([k, v]) => (
                     <div key={k} className="contents">
                       <dt className="text-muted-foreground capitalize">{k.replace(/_/g, " ")}</dt>
-                      <dd>{Array.isArray(v) ? v.map(String).join(", ") : String(v)}</dd>
+                      <dd>
+                        <PayloadValue value={v} />
+                      </dd>
                     </div>
                   ))}
                 </dl>

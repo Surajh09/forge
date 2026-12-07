@@ -5,7 +5,15 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { formatDuration, formatRelative } from "@/lib/format";
 import type { Session } from "@/lib/types";
 
-export function SessionTable({ sessions, showFeature = false }: { sessions: Session[]; showFeature?: boolean }) {
+export function SessionTable({
+  sessions,
+  showFeature = false,
+  showVisibility = true,
+}: {
+  sessions: Session[];
+  showFeature?: boolean;
+  showVisibility?: boolean;
+}) {
   return (
     <Table>
       <TableHeader>
@@ -17,7 +25,7 @@ export function SessionTable({ sessions, showFeature = false }: { sessions: Sess
           <TableHead>Status</TableHead>
           <TableHead>Started</TableHead>
           <TableHead>Duration</TableHead>
-          <TableHead>Visible because</TableHead>
+          {showVisibility && <TableHead>Visible because</TableHead>}
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -60,9 +68,11 @@ export function SessionTable({ sessions, showFeature = false }: { sessions: Sess
             </TableCell>
             <TableCell className="text-muted-foreground">{formatRelative(s.started_at)}</TableCell>
             <TableCell className="text-muted-foreground">{formatDuration(s.started_at, s.ended_at)}</TableCell>
-            <TableCell>
-              <VisibilityBadge reason={s.visibility_reason} />
-            </TableCell>
+            {showVisibility && (
+              <TableCell>
+                <VisibilityBadge reason={s.visibility_reason} />
+              </TableCell>
+            )}
           </TableRow>
         ))}
       </TableBody>

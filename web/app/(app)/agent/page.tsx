@@ -22,7 +22,10 @@ const READ_ACTIONS = [
 
 type ActionId = (typeof READ_ACTIONS)[number]["id"];
 
-const MCP_URL = process.env.NEXT_PUBLIC_FORGE_MCP_URL ?? "http://localhost:8000/mcp";
+// Follows the API this deployment talks to, so a hosted site never shows a localhost command.
+const MCP_URL =
+  process.env.NEXT_PUBLIC_FORGE_MCP_URL ??
+  `${(process.env.API_URL ?? "http://localhost:8000").replace(/\/$/, "")}/mcp`;
 
 /**
  * Agents hub: connected agent credentials (OAuth grants) with revocation, the
