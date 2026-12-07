@@ -2,10 +2,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* System preference drives the theme. No toggle, no .dark class — which is why
-   the previous `&:is(.dark *)` variant never fired and left the dark palette
-   and every `dark:` utility dead. */
-@custom-variant dark (@media (prefers-color-scheme: dark));
+/* Light only. `dark:` utilities (some ship inside shadcn components) are bound
+   to a .dark class that is never set, so they stay inert; without this line
+   Tailwind would apply them from the OS preference. */
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   /* Geist is loaded by next/font in app/layout.tsx as --font-geist-sans.
@@ -137,50 +137,6 @@
   --state-neutral: oklch(0.55 0 0);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.16 0 0);
-    --foreground: oklch(0.96 0 0);
-    --card: oklch(0.205 0 0);
-    --popover: oklch(0.22 0 0);
-
-    --primary: oklch(0.93 0 0);
-    --primary-foreground: oklch(0.16 0 0);
-    --secondary: oklch(0.27 0 0);
-    --secondary-foreground: oklch(0.94 0 0);
-    --muted: oklch(0.26 0 0);
-    --muted-foreground: oklch(0.71 0 0);
-    --accent: oklch(0.3 0 0);
-    --accent-foreground: oklch(0.95 0 0);
-
-    --destructive: oklch(0.7 0.19 25);
-    --success: oklch(0.72 0.16 155);
-
-    --border: oklch(1 0 0 / 12%);
-    --input: oklch(1 0 0 / 16%);
-    --ring: oklch(0.6 0 0);
-
-    --glass-bg: color-mix(in oklab, var(--card) 62%, transparent);
-    --glass-border: color-mix(in oklab, oklch(1 0 0) 12%, transparent);
-    --elevated: oklch(0.24 0 0);
-
-    --elevation-1: 0 1px 2px oklch(0 0 0 / 0.4);
-    --elevation-2: 0 6px 20px oklch(0 0 0 / 0.5), 0 2px 6px oklch(0 0 0 / 0.35);
-
-    /* Lifted and desaturated slightly so they hold up on a dark ground. */
-    --kind-decision: oklch(0.72 0.17 292);
-    --kind-constraint: oklch(0.78 0.14 75);
-    --kind-architecture: oklch(0.74 0.11 195);
-    --kind-change: oklch(0.72 0.14 245);
-    --kind-known-issue: oklch(0.72 0.17 25);
-    --kind-open-question: oklch(0.72 0 0);
-
-    --state-active: oklch(0.75 0.15 155);
-    --state-pending: oklch(0.8 0.14 75);
-    --state-rejected: oklch(0.72 0.17 25);
-    --state-neutral: oklch(0.72 0 0);
-  }
-}
 
 @keyframes shimmer-sweep {
   100% {
@@ -208,6 +164,7 @@
   }
   html {
     @apply font-sans;
+    color-scheme: light;
   }
 
   /* Respect the OS setting rather than animating regardless. */
